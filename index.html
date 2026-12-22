@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#100d18">
+  <meta name="description" content="Голос Хаоса — интерактивное голосовое испытание перед публикой Аркхэма.">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="assets/icons/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/themes.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <title>Голос Хаоса — эфир начинается</title>
+</head>
+<body class="lobby">
+  <canvas id="city" aria-hidden="true"></canvas>
+  <div class="grain" aria-hidden="true"></div>
+  
+  <div class="ambient ambient-two" aria-hidden="true"></div>
+  <div class="waves" id="waves" aria-hidden="true"><div class="wave wave-l"></div><div class="wave wave-r"></div><div class="word word-l"><span class="w1">BROA</span><br><span class="w3">ARK</span></div><div class="word word-r"><span class="w2">DCAST</span><br><span class="w4">HAM</span></div></div>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="wordmark" href="#home" aria-label="Голос Хаоса — главная"><span class="mark">Х</span><span>ГОЛОС <b>ХАОСА</b></span></a>
+      <div class="freq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><span>FREQ 104.9 FM • GOTHAM AIRWAVES</span></div>
+      <button type="button" class="sound-toggle" id="sound-toggle"></button>
+      <div class="top-status"><span class="status-dot"></span> <span class="brand-air" aria-label="ARKHAM BROADCAST"><span class="hatted"><svg class="jester" viewBox="0 0 32 24" aria-hidden="true"><path d="M7 20Q6 9 2 10Q11 1 16 13Q19 -1 30 8Q24 9 25 20Z" fill="#8e5bb5"/><path d="M16 13Q19 -1 30 8Q24 9 25 20H16Z" fill="#8fbf63"/><circle cx="2.5" cy="11" r="2.5" fill="#b7d88a"/><circle cx="29" cy="9" r="2.5" fill="#c59ae0"/><path d="M7 20H25V23H7Z" fill="#c59ae0"/></svg><span class="glow">A</span></span><span class="glow">RKHAM BROADCAST</span></span></div>
+    </header>
+
+    <section class="screen active" id="home-screen" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow">ЗАКРЫТЫЙ ЭФИР · ПРОТОКОЛ <b id="protocol-number">000</b></p>
+        <h1 id="hero-title">ГОРОД<br><em>СЛУШАЕТ.</em></h1>
+        <p class="hero-subtitle">Одна сцена. Семьдесят пять секунд. И публика, которая решит, кто ты на самом деле.</p>
+        <div class="hero-actions">
+          <button class="button button-primary" id="start-button"><span>Начать эфир</span><span class="button-arrow">↗</span></button>
+          <span class="microcopy">МИКРОФОН ПОТРЕБУЕТСЯ ТОЛЬКО ПОСЛЕ НАЖАТИЯ</span>
+        </div>
+      </div>
+      <div class="stage-art" aria-hidden="true">
+        <div class="spotlight"></div><div class="curtain curtain-left"></div><div class="curtain curtain-right"></div>
+        <div class="stage-floor"></div>
+        <div class="stage-caption">THE CITY IS YOURS<br><span>MAKE THEM LISTEN</span></div><div class="stage-mask mask-left">◒</div><div class="stage-mask mask-right">◓</div>
+        
+      </div>
+      <div class="home-bottom"><span>НЕ ПЫТАЙСЯ ПОНРАВИТЬСЯ ВСЕМ</span></div>
+      <div class="home-extra">
+        <section class="intel-section"><div class="section-kicker">АРХИВ НАБЛЮДЕНИЙ · <span id="fact-index">№ 01</span></div><h2>ГОРОД ПОМНИТ<br><em>КАЖДЫЙ ГОЛОС.</em></h2><p id="random-fact">В Аркхэме тишина никогда не бывает пустой. Она просто ждёт следующего слова.</p><button class="button button-next" id="next-fact">Следующий факт <span aria-hidden="true">→</span></button><div class="air-info"><span>LIVE PERFORMANCE / <b id="air-number">001</b></span><span>ARKHAM NIGHT DISTRICT</span></div></section>
+        <section class="faq-section"><div class="section-kicker">ПЕРЕД ВЫХОДОМ НА СЦЕНУ</div><h2>ВОПРОСЫ <em>И ОТВЕТЫ.</em></h2>
+          <details><summary>Сохраняется ли запись моего голоса?</summary><p>Нет. Аудиопоток анализируется в браузере и не сохраняется. В истории остаются только игровые показатели и текст распознавания.</p></details>
+          <details><summary>Почему текст может не распознаться?</summary><p>Распознавание зависит от браузера и его поддержки Web Speech API. Даже без текста анализ громкости, ритма, пауз и высоты тона продолжится.</p></details>
+          <details><summary>Это психологический тест?</summary><p>Нет. Это развлекательная интерпретация параметров выступления, а не диагностика личности.</p></details>
+          <details><summary>Сколько длится эфир?</summary><p>Семьдесят пять секунд. Когда таймер дойдёт до нуля, занавес опустится и архив вынесет вердикт.</p></details>
+  <details><summary>Можно закончить раньше?</summary><p>Да, кнопкой «Завершить эфир». Оценка строится по тому, что зал успел услышать.</p></details>
+  <details><summary>Как зал решает, когда смеяться?</summary><p>Он реагирует на громкость, темп, паузы и скачки интонации. Это игровые правила, а не настоящие зрители.</p></details>
+  <details><summary>Что меняет сложность публики?</summary><p>Пороги реакций. Тяжёлому залу нужно больше энергии, лёгкий отзывается охотнее.</p></details>
+  <details><summary>Можно выключить звук?</summary><p>Да, кнопкой «Звук» в шапке. Текстовые реакции зала останутся в ленте.</p></details>
+  <details><summary>Что делать, если микрофон молчит?</summary><p>Проверьте разрешение в настройках браузера и выбранное устройство ввода, затем начните эфир заново.</p></details>
+  <details><summary>Отправляется ли голос куда-то?</summary><p>Игра не сохраняет аудио. Но распознавание речи в некоторых браузерах обрабатывает звук на серверах их разработчика.</p></details>
+  <details><summary>Как стереть прошлые эфиры?</summary><p>На экране результата нажмите «Удалить мои данные».</p></details>
+  <details><summary>Кто сидит в пятом ряду старого театра?</summary><p>По легенде, человек в фиолетовом сюртуке. Билета у него никто не видел, а смеётся он всегда на секунду раньше остальных.</p></details>
+</section>
+      </div>
+    </section>
+
+    <section class="screen" id="permission-screen" aria-labelledby="permission-title">
+      <div class="center-panel permission-panel">
+        <div class="overline">ПЕРЕД ВЫХОДОМ НА СЦЕНУ</div>
+        <div class="mic-emblem"><span>◉</span></div>
+        <h2 id="permission-title">ТВОЙ ГОЛОС —<br><em>ТВОЁ ОРУЖИЕ.</em></h2>
+        <p>Нужен доступ к микрофону, чтобы анализировать громкость, высоту тона, темп и паузы. Запись аудио не сохраняется.</p>
+        <div class="privacy-note"><span>◆</span> АУДИО НЕ СОХРАНЯЕТСЯ · РАСПОЗНАВАНИЕ ЗАВИСИТ ОТ БРАУЗЕРА</div>
+        <button class="button button-primary" id="grant-button">Разрешить микрофон <span class="button-arrow">↗</span></button>
+        <button class="text-button" id="back-home">Вернуться назад</button>
+        <p class="support-note" id="permission-message" role="status"></p>
+      </div>
+    </section>
+
+    <section class="screen" id="live-screen" aria-labelledby="live-title">
+<div class="live-side panel"><div class="live-header"><div><p class="eyebrow">ПРЯМОЙ ЭФИР · АРКХЭМ</p><h2 id="live-title">СЦЕНА <em>ТВОЯ.</em></h2></div><div class="live-pill"><span class="status-dot"></span> LIVE</div></div><div class="timer-wrap"><span class="timer-label">ОСТАЛОСЬ</span><strong id="timer">01:15</strong><div class="timer-track"><span id="timer-progress"></span></div></div><div class="live-controls"><button class="button button-danger" id="end-button">Завершить эфир</button><span class="mic-indicator"><i></i> МИКРОФОН АКТИВЕН</span></div>
+        </div>
+<div class="live-main">
+<div class="panel stage-panel"><div class="visualizer-wrap" id="visualizer-wrap"><div class="visualizer-ring ring-one"></div><div class="visualizer-ring ring-two"></div><canvas id="visualizer" width="600" height="300" aria-label="Визуализатор голоса"></canvas><div class="visualizer-core"><span class="core-dot"></span><span id="voice-state">ЖДЁМ ТВОЙ ГОЛОС</span></div></div>
+          <p class="live-prompt" id="live-prompt">Не торопись. Начни свою историю, когда будешь готов.</p></div>
+<div class="panel audience-panel"><h3>Реакция зала</h3><div class="audience-heading"><span>ЗАЛ · СЕАНС <b id="room-number">000</b></span><span>● <b id="audience-count">1 248</b></span></div><div class="audience-scene"><div class="crowd-lights"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="crowd-shadow"></div></div><div class="reaction-feed" id="reaction-feed" aria-live="polite"><div class="feed-empty">Публика ждёт первого слова...</div></div><div class="transcript-box"><div class="transcript-title">ТВОЯ РЕЧЬ <span id="transcript-status">ОЖИДАНИЕ</span></div><p id="transcript">Текст появится здесь, если распознавание речи поддерживается браузером.</p><div class="transcript-meta"><span>СЛОВА: <b id="word-count">0</b></span><span id="tempo-source">ТЕМП: ОЖИДАНИЕ</span></div></div></div>
+<div class="panel settings-panel"><div class="live-options"><label>СЛОЖНОСТЬ ПУБЛИКИ <select id="difficulty"><option value="easy">Лёгкая · благосклонный зал</option><option value="normal" selected>Средняя · городской совет</option><option value="hard">Тяжёлая · межрегиональная коллегия</option><option value="insane">БЕЗУМИЕ · старая лечебница</option></select></label></div><p class="hint">Говорите в 15–20 см от микрофона. Паузы тоже влияют на реакцию зала.</p></div>
+</div>
+<aside class="live-metrics" aria-label="Метрики голоса"><div class="metrics-strip"><div class="metric-tile" data-metric="volume"><span>ГРОМКОСТЬ</span><b id="metric-volume">—</b><i class="metric-glow"></i></div><div class="metric-tile" data-metric="pitch"><span>ВЫСОТА ТОНА</span><b id="metric-pitch">—</b><i class="metric-glow"></i></div><div class="metric-tile" data-metric="tempo"><span>ТЕМП</span><b id="metric-tempo">—</b><i class="metric-glow"></i></div><div class="metric-tile" data-metric="pauses"><span>ПАУЗЫ</span><b id="metric-pauses">—</b><i class="metric-glow"></i></div></div></aside>
+</section>
+<section class="screen" id="result-screen" aria-labelledby="result-title">
+      <div class="result-top"><p class="eyebrow">АРХИВ АРКХЭМА · РЕЗУЛЬТАТ ЭФИРА</p><span class="archive-code">FILE № <b id="file-number">075-001</b></span></div>
+      <div class="result-layout">
+        <div class="result-card" id="result-card"><div class="card-topline"><span>ARKHAM PERSONALITY DIVISION</span><span>✦</span></div><div class="card-art"><div class="card-halo"></div><svg class="card-mask" id="card-mask" viewBox="0 0 100 120" aria-hidden="true"></svg><i class="drop"></i><i class="drop"></i><i class="drop"></i><div class="card-stamp" id="card-stamp">CLASSIFIED</div></div><div class="card-identity"><span class="card-kicker">ТВОЙ АРХЕТИП</span><h2 id="character-title">АГЕНТ ХАОСА</h2><p id="character-caption">Тот, кто превращает тишину в событие.</p></div><div class="card-bottom"><span>ГОЛОС ХАОСА</span><span id="card-score">0 / 100</span></div></div>
+        <div class="result-details"><h2 id="result-title">ТЫ ОСТАВИЛ<br><em>СЛЕД.</em></h2><p class="result-intro" id="result-intro">Публика услышала тебя. Вот каким оказался твой стиль.</p><div class="axis-list"><div class="axis-row" data-axis="chaos"><div class="axis-label"><span>ХАОС</span><b id="chaos-value">0</b></div><div class="axis-track"><i id="chaos-bar"></i></div><div class="axis-adjust"><button data-adjust="chaos" data-delta="-5">−</button><small>РУЧНАЯ КОРРЕКЦИЯ</small><button data-adjust="chaos" data-delta="5">+</button></div></div><div class="axis-row" data-axis="irony"><div class="axis-label"><span>ИРОНИЯ</span><b id="irony-value">0</b></div><div class="axis-track"><i id="irony-bar"></i></div><div class="axis-adjust"><button data-adjust="irony" data-delta="-5">−</button><small>РУЧНАЯ КОРРЕКЦИЯ</small><button data-adjust="irony" data-delta="5">+</button></div></div><div class="axis-row" data-axis="theatre"><div class="axis-label"><span>ТЕАТРАЛЬНОСТЬ</span><b id="theatre-value">0</b></div><div class="axis-track"><i id="theatre-bar"></i></div><div class="axis-adjust"><button data-adjust="theatre" data-delta="-5">−</button><small>РУЧНАЯ КОРРЕКЦИЯ</small><button data-adjust="theatre" data-delta="5">+</button></div></div><div class="axis-row" data-axis="control"><div class="axis-label"><span>КОНТРОЛЬ</span><b id="control-value">0</b></div><div class="axis-track"><i id="control-bar"></i></div><div class="axis-adjust"><button data-adjust="control" data-delta="-5">−</button><small>РУЧНАЯ КОРРЕКЦИЯ</small><button data-adjust="control" data-delta="5">+</button></div></div></div><div class="result-actions"><button class="button button-primary" id="share-button">Поделиться картой <span>↗</span></button><button class="button button-ghost" id="replay-button">Пройти заново</button></div><p class="share-status" id="share-status" role="status"></p><p class="disclaimer">Игровая интерпретация параметров голоса. Не является психологической оценкой.</p></div>
+      </div>
+      <div class="history-row"><span>ПРОШЛЫЕ ЭФИРЫ</span><span id="history-count">0 сохранено</span><button class="text-button" id="clear-data">Удалить мои данные</button></div>
+    </section>
+    <footer class="site-footer"><span>ГОЛОС ХАОСА © 2026</span><button type="button" class="joke" id="joke"></button><span>СОЗДАНО ДЛЯ ТЕХ, КТО НЕ БОИТСЯ ТИШИНЫ</span></footer>
+  </main>
+  <script src="js/storage.js"></script><script src="js/reactions.js"></script><script src="js/voice-analysis.js"></script><script src="js/audio-capture.js"></script><script src="js/speech-recognition.js"></script><script src="js/card.js"></script><script src="js/main.js"></script><script src="js/ui.js"></script><script src="js/fx.js"></script><script src="js/sound.js"></script><script src="js/city.js"></script>
+</body>
+</html>

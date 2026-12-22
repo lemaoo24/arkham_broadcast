@@ -1,0 +1,40 @@
+@keyframes flicker{0%,19%,21%,23%,80%,100%{opacity:1}20%,22%,79%{opacity:.82}}@keyframes drift{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}@keyframes pulse{0%,100%{transform:scale(.96);opacity:.55}50%{transform:scale(1.05);opacity:1}}@keyframes glitch{0%,100%{transform:translate(0)}20%{transform:translate(-2px,1px)}40%{transform:translate(2px,-1px)}60%{transform:translate(-1px,-1px)}80%{transform:translate(1px,1px)}}@keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}@keyframes countIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}.screen.active{animation:fadeUp .45s ease both}.ambient{animation:drift 9s ease-in-out infinite}.status-dot{animation:pulse 1.7s ease-in-out infinite}.glitching{animation:glitch .25s steps(2) 2}.card-art{animation:flicker 8s linear infinite}
+@keyframes cityDrift{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(-1.5%,1%,0)}}
+@keyframes neonFlicker{0%,18%,22%,55%,100%{opacity:1}20%,54%{opacity:.68}56%{opacity:.9}}
+@keyframes curtainOpenLeft{0%{transform:translateX(0)}100%{transform:translateX(-105%)}}
+@keyframes curtainOpenRight{0%{transform:translateX(0)}100%{transform:translateX(105%)}}
+@keyframes maskFloat{0%,100%{transform:translateY(0) rotate(-5deg)}50%{transform:translateY(-13px) rotate(4deg)}}
+@keyframes scanline{0%{transform:translateY(-100%)}100%{transform:translateY(100vh)}}
+@keyframes revealText{from{opacity:0;transform:translateY(18px);filter:blur(7px)}to{opacity:1;transform:translateY(0);filter:blur(0)}}
+@keyframes timerPulse{0%,100%{text-shadow:0 0 8px rgba(183,216,138,.25)}50%{text-shadow:0 0 25px rgba(183,216,138,.85)}}
+@keyframes audienceSway{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes borderFlow{0%{background-position:0 0}100%{background-position:200% 0}}
+
+@keyframes captionShine{from{background-position:100% 0}to{background-position:-150% 0}}
+
+@keyframes jokerFlow{to{background-position:-200% 0}}
+
+@keyframes eq{from{transform:scaleY(.2)}to{transform:scaleY(1)}}
+@keyframes swing{from{transform:rotate(16deg)}to{transform:rotate(-24deg)}}
+@keyframes hue{50%{filter:blur(13px) hue-rotate(60deg)}0%,100%{filter:blur(13px)}}
+@keyframes perform{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(5deg) translateY(-6px)}}
+@keyframes aura{from{filter:drop-shadow(0 0 3px #76529a)}to{filter:drop-shadow(0 0 14px #a9cf82) drop-shadow(0 0 22px #a65fd0)}}
+@keyframes bob{to{translate:0 -16px}}
+@keyframes rock{from{transform:rotate(-14deg)}to{transform:rotate(14deg)}}
+@keyframes slam{0%{scale:3.5;opacity:0}70%{scale:.85;opacity:1}100%{scale:1}}
+@keyframes drip{to{top:105%}}
+@keyframes rareIn{0%{scale:.9;box-shadow:0 0 0 #a65fd0}35%{scale:1.08;box-shadow:0 0 90px 20px #a9cf82}100%{scale:1}}
+@keyframes neon{0%,100%{border-color:#b58ad3;box-shadow:0 0 30px #a65fd0aa}50%{border-color:#a9cf82;box-shadow:0 0 30px #a9cf82aa}}
+@keyframes lamp{0%,100%{opacity:1}41%{opacity:.2}44%{opacity:1}47%{opacity:.35}50%{opacity:1}82%{opacity:.6}84%{opacity:1}}
+
+@keyframes tube{0%,100%{opacity:.72}12%{opacity:.45}14%{opacity:.75}53%{opacity:.6}55%{opacity:.3}57%{opacity:.72}}
+@keyframes oldSign{0%,100%{opacity:1}88%{opacity:.2}89%{opacity:1}91.5%{opacity:.45}92%{opacity:.9}94%{opacity:.15}95%{opacity:1}}
+@keyframes flinch{0%,42%,62%,100%{transform:none}48%,54%{transform:translate(13px,3px) skewX(-6deg)}}
+@keyframes ember{50%{opacity:.45}}
+@keyframes smoke{0%{opacity:0;transform:translateY(12px)}25%{opacity:.55}100%{opacity:0;transform:translate(-10px,-26px)}}
+@keyframes paint{to{background-position:0 0}}
+@keyframes shake{25%{translate:-2px 1px}75%{translate:2px -1px}}
+
+@keyframes drift{from{transform:translateX(480px)}to{transform:translateX(-200px)}}
+@keyframes win{0%,35%{opacity:.07}50%,85%{opacity:1}100%{opacity:.07}}
+@keyframes led{50%{opacity:.25}}

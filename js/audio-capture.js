@@ -1,0 +1,10 @@
+(() => {
+ class AudioCapture{
+  constructor(onFrame){this.onFrame=onFrame;this.stream=null;this.context=null;this.analyser=null;this.source=null;this.raf=0;this.buffer=null;this.running=false;this.frame=0;this.cachedPitch=0}
+  async start(){if(!navigator.mediaDevices?.getUserMedia)throw new Error('Браузер не поддерживает доступ к микрофону. Открой сайт по HTTPS или через localhost.');this.stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:false}});const AC=window.AudioContext||window.webkitAudioContext;if(!AC)throw new Error('Web Audio API не поддерживается этим браузером.');this.context=new AC();await this.context.resume();this.analyser=this.context.createAnalyser();this.analyser.fftSize=2048;this.analyser.smoothingTimeConstant=.72;this.buffer=new Float32Array(this.analyser.fftSize);this.source=this.context.createMediaStreamSource(this.stream);this.source.connect(this.analyser);this.running=true;this.loop()}
+  loop(){if(!this.running)return;this.analyser.getFloatTimeDomainData(this.buffer);let sum=0;for(let i=0;i<this.buffer.length;i++)sum+=this.buffer[i]*this.buffer[i];const rms=Math.sqrt(sum/this.buffer.length);this.frame++;if(this.frame%4===0)this.cachedPitch=this.detectPitch(this.buffer,this.context.sampleRate);const pitch=this.cachedPitch;this.onFrame({rms,pitch,now:performance.now()});this.raf=requestAnimationFrame(()=>this.loop())}
+  detectPitch(buf,sampleRate){let size=buf.length,rms=0;for(let i=0;i<size;i++)rms+=buf[i]*buf[i];rms=Math.sqrt(rms/size);if(rms<.012)return 0;let bestOffset=-1,best=0;const min= Math.floor(sampleRate/400),max=Math.min(Math.floor(sampleRate/70),size/2);for(let offset=min;offset<max;offset++){let corr=0;for(let i=0;i<size/2;i++)corr+=buf[i]*buf[i+offset];corr/=size/2;if(corr>best){best=corr;bestOffset=offset}}if(bestOffset<0||best<.01)return 0;return Math.round(sampleRate/bestOffset)}
+  stop(){this.running=false;cancelAnimationFrame(this.raf);this.stream?.getTracks().forEach(t=>t.stop());this.context?.close();this.stream=null;this.context=null}
+ }
+ window.VOCAudioCapture=AudioCapture;
+})();

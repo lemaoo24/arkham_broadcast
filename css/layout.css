@@ -1,0 +1,93 @@
+/* Сетка и композиция. Подключается после main.css */
+.app-shell{width:100%;max-width:1280px;padding-inline:clamp(16px,3vw,40px)}
+.screen{min-width:0}
+.screen.active{display:flex;flex-direction:column}
+.top-status,.eyebrow,.overline,.microcopy,.home-bottom,.site-footer,.vertical-label,.card-topline,.card-kicker,.card-bottom,.archive-code,.history-row,.timer-label,.audience-heading,.transcript-title,.transcript-meta,.mic-indicator,.privacy-note,.city-signal,.axis-adjust small,.disclaimer{font-size:13px;letter-spacing:.08em;line-height:1.5}
+.site-footer{height:auto;min-height:56px;padding-block:14px;gap:16px;flex-wrap:wrap}
+
+/* Главная */
+#home-screen.active{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(24px,4vw,48px);align-content:start}
+#home-screen .hero-copy{grid-area:1/1/2/8;width:auto;padding:64px 0;container-type:inline-size;align-self:center}
+#home-screen .hero-copy h1{font-size:clamp(48px,17cqi,112px);line-height:.95;letter-spacing:-.05em}
+#home-screen .stage-art{grid-area:1/8/2/13;position:relative;inset:auto;width:auto;height:auto;min-height:440px;margin-block:32px}
+.hero-subtitle{line-height:1.6}
+.microcopy{max-width:230px}
+.home-extra{grid-area:2/1/3/13;grid-template-columns:7fr 5fr;gap:48px;padding:48px 0;align-items:start}
+.home-extra h2{font-size:clamp(32px,4.4vw,56px);line-height:1.08}
+.intel-section p{font-size:18px;line-height:1.6;margin:0 0 24px}
+.button-next{display:inline-flex;gap:14px;align-items:center;padding:14px 24px;border:1.5px solid var(--green);border-radius:12px;background:rgba(183,216,138,.08);color:var(--ink);font-size:13px}
+.button-next:hover{background:rgba(183,216,138,.18);box-shadow:0 0 24px rgba(183,216,138,.35)}
+.button-next:active{transform:scale(.97)}
+.faq-section details{border:1px solid var(--line);border-radius:12px;padding:0 24px;margin-top:12px;background:rgba(22,18,29,.82)}
+.faq-section summary{font-size:15px;line-height:1.5;padding:20px 0}
+.faq-section summary:after{margin-left:16px}
+.faq-section details p{font-size:14px;line-height:1.6;margin:0 0 20px}
+#home-screen .home-bottom{grid-area:3/1/4/13;position:static;padding:20px 0;gap:16px;flex-direction:row-reverse}
+
+/* Эфир: три колонки */
+#live-screen.active{display:grid;grid-template-columns:minmax(230px,280px) minmax(0,1fr) minmax(280px,340px);gap:24px;padding-block:24px;align-items:stretch}
+.panel{background:rgba(22,18,29,.85);border:1px solid var(--line);border-radius:16px;padding:24px;position:relative}
+.live-side{display:flex;flex-direction:column;gap:24px}
+.live-side .live-header{padding:0;flex-direction:column;align-items:flex-start;gap:16px}
+.timer-wrap{flex-wrap:wrap;gap:8px}
+.timer-wrap strong{font-size:64px;width:100%}
+.timer-track{margin:0;flex-basis:100%;height:4px}
+.live-side .live-controls{flex-direction:column;align-items:stretch;margin-top:auto;gap:16px}
+.button-danger{padding:18px;border:1.5px solid #e46e78;border-radius:12px;font-size:13px}
+.button-danger:hover{background:rgba(228,110,120,.25);box-shadow:0 0 28px rgba(228,110,120,.35)}
+.mic-indicator i{animation:pulse 1.2s ease-in-out infinite}
+.live-main{display:flex;flex-direction:column;gap:24px;min-width:0}
+.visualizer-wrap{height:240px}
+.visualizer-core{font-size:13px}
+.live-prompt{font-size:16px;line-height:1.6;margin:0}
+.audience-panel{min-height:0;gap:16px}
+.audience-panel h3{margin:0;font:400 24px var(--serif)}
+.audience-scene{height:64px;margin:0;flex:none}
+.reaction-feed{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:12px;align-content:start;max-height:300px;overflow:auto;min-height:120px;padding:0}
+.feed-empty{grid-column:1/-1;align-self:center;font-size:15px}
+.reaction-item{padding:16px 20px;border-radius:10px;font-size:15px;line-height:1.5}
+.reaction-item small{font-size:13px;letter-spacing:.06em}
+.transcript-box p{font-size:14px;max-height:96px}
+
+/* Настройки и выпадающие списки */
+.live-options{display:grid;gap:16px;margin:0;padding:0;border:0;background:none}
+.live-options label{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,260px);gap:16px;align-items:center;font-size:13px}
+.live-options input{width:20px;height:20px}
+.hint{font-size:13px;line-height:1.6;color:var(--muted);margin:20px 0 0}
+.dd{position:relative;min-width:0}
+.dd>button{width:100%;text-align:left;padding:12px 14px;border:1px solid rgba(183,216,138,.35);border-radius:10px;background:#1a1422;color:#e8dfea;font:13px/1.5 var(--font);cursor:pointer}
+.dd>button:after{content:"▾";float:right;margin-left:8px;color:var(--green)}
+.dd ul{position:absolute;z-index:30;left:0;right:0;bottom:calc(100% + 6px);margin:0;padding:6px;list-style:none;background:#17111f;border:1px solid var(--purple);border-radius:12px;box-shadow:0 16px 40px #000a;opacity:0;visibility:hidden;transform:translateY(8px);transition:.2s}
+.dd.open ul{opacity:1;visibility:visible;transform:none}
+.dd li button{width:100%;text-align:left;padding:10px 12px;border:0;border-radius:8px;background:none;color:#e8dfea;font:13px/1.5 var(--font);cursor:pointer}
+.dd li button:hover,.dd li button:focus-visible,.dd li [aria-selected=true]{background:rgba(183,216,138,.16);color:var(--green)}
+
+/* Четыре вертикальные шкалы */
+.live-metrics{min-width:0;display:flex}
+.live-metrics .metrics-strip{flex:1;margin:0;grid-template-columns:repeat(2,minmax(120px,1fr));gap:12px;border:0;background:none}
+.live-metrics .metric-tile{border:1px solid var(--line);border-radius:14px;padding:16px 10px;min-height:260px;align-items:center;gap:12px;background:rgba(22,18,29,.85)}
+.live-metrics .metric-tile span{font-size:13px;text-align:center}
+.live-metrics .metric-tile b{font-size:30px;line-height:1.2;text-align:center;overflow-wrap:anywhere}
+.live-metrics .metric-tile:before{content:"";flex:1;width:48px;border-radius:8px;border:1px solid var(--line);background:repeating-linear-gradient(0deg,transparent 0 calc(10% - 1px),#ffffff2b calc(10% - 1px) 10%),linear-gradient(0deg,var(--green),var(--purple)) bottom/100% calc(4% + var(--metric-fill,0)*96%) no-repeat,#100d18;transition:background-size .35s ease-out;animation:pulse 2.4s ease-in-out infinite}
+.live-metrics .metric-tile:after{display:none}
+#live-screen:after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,transparent 0 3px,#ffffff07 3px 4px);animation:neonFlicker 5s infinite}
+
+@media(max-width:1100px){
+ #live-screen.active{grid-template-columns:minmax(220px,260px) minmax(0,1fr)}
+ .live-metrics{grid-column:1/-1}
+ .live-metrics .metrics-strip{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media(max-width:760px){
+ .app-shell{width:100%;padding-inline:16px}
+ #home-screen.active,#live-screen.active{display:flex;flex-direction:column}
+ #home-screen .hero-copy{padding:40px 0 24px;align-self:stretch}
+ #home-screen .stage-art{min-height:260px;margin:0}
+ .home-extra{grid-template-columns:minmax(0,1fr)}
+ #home-screen .home-bottom{flex-direction:column}
+ .panel{padding:18px}
+ .live-metrics .metrics-strip{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .live-options label{grid-template-columns:minmax(0,1fr)}
+ .live-options select{max-width:100%}
+ .live-options .voice-toggle{grid-template-columns:auto 1fr;justify-content:start}
+}
+@media(prefers-reduced-motion:reduce){#live-screen:after{animation:none}}

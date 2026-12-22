@@ -1,0 +1,12 @@
+{
+  "name": "Голос Хаоса",
+  "short_name": "Голос Хаоса",
+  "description": "Голосовое испытание перед публикой Аркхэма",
+  "lang": "ru",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#100d18",
+  "theme_color": "#100d18",
+  "icons": [{"src":"assets/icons/icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
+}
